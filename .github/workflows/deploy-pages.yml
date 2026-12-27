@@ -25,17 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Configure the Supabase API URL
         env:
-          RSVP_SUPABASE_PROJECT_URL: ${{ vars.RSVP_SUPABASE_PROJECT_URL || 'https://siaaawqftyqfcrgjzdww.supabase.co' }}
-        run: |
-          node --input-type=module <<'JS'
-          import { writeFileSync } from 'node:fs';
-          const project = new URL(process.env.RSVP_SUPABASE_PROJECT_URL);
-          if (project.protocol !== 'https:' || !/^[a-z0-9-]+\.supabase\.co$/.test(project.hostname)) {
-            throw new Error('Set RSVP_SUPABASE_PROJECT_URL to the Supabase project HTTPS URL.');
-          }
-          const endpoint = new URL('/functions/v1/wedding-rsvp/', project);
-          writeFileSync('public/hosting.js', 'export const supabaseFunction = ' + JSON.stringify(endpoint.href) + ';\n');
-          JS
+          RSVP_SUPABASE_PROJECT_URL: ${{ vars.RSVP_SUPABASE_PROJECT_URL }}
+        run: node scripts/configure-hosting.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

@@ -65,6 +65,7 @@ function guestAccess(req) {
 }
 
 export function createApi({ storage, password, secret, browserOrigin, requireOrigin = false }) {
+  const allowedOrigins = new Set((browserOrigin ?? '').split(',').map((value) => value.trim()).filter(Boolean));
   const configured = typeof password === 'string' && password.length >= (requireOrigin ? 20 : 1)
     && typeof secret === 'string' && secret.length >= 32;
   const sign = (value) => createHmac('sha256', secret).update(value).digest('base64url');
@@ -96,7 +97,7 @@ export function createApi({ storage, password, secret, browserOrigin, requireOri
     try {
       if (requireOrigin) {
         headers.set('Vary', 'Origin');
-        if (!browserOrigin || origin !== browserOrigin) throw new RequestError(403, 'Open the official RSVP page.');
+        if (!allowedOrigins.has(origin)) throw new RequestError(403, 'Open the official RSVP page.');
         headers.set('Access-Control-Allow-Origin', origin);
         headers.set('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
         headers.set('Access-Control-Allow-Headers', 'Authorization, Content-Type');

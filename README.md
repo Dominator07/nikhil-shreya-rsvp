@@ -29,3 +29,9 @@ The dashboard flags possible duplicates by matching full names, ignoring differe
 4. Verify the Pages root and `host.html` under that same URL. The host signs in again after a full dashboard reload. The page carries a noindex directive and is reached through its Pages URL. Share the Pages root with guests.
 
 The local SQLite database is ignored by Git. The hosted app starts with the dedicated Supabase table and does not copy local preview replies.
+
+## Standalone Vercel address
+
+Import the RSVP repository into a separate Vercel project and use its production `.vercel.app` address. The checked-in Vercel configuration publishes the same static files and connects them to the existing Supabase RSVP API. The guest page is at the root and the host dashboard is at `/host`.
+
+Set the Supabase `RSVP_SITE_ORIGIN` secret to a comma-separated list of the exact live site origins, such as `https://example.github.io,https://example.vercel.app`. Include only approved origins, without paths or trailing slashes. Neither host needs database credentials.
