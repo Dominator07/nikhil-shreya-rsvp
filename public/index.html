@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="description" content="RSVP for Nikhil and Shreya’s wedding, reception and lunch on 3 February 2027 at The Turf, Grape County, Nashik.">
+  <meta property="og:title" content="Nikhil &amp; Shreya · Wedding RSVP">
+  <meta property="og:description" content="3 February 2027 · The Turf, Grape County, Nashik">
+  <title>Nikhil &amp; Shreya · Wedding RSVP</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./rsvp.js"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="brand" href="./" aria-label="Nikhil and Shreya wedding RSVP"><span class="monogram" aria-hidden="true">N<span>S</span></span><span>Nikhil &amp; Shreya</span></a>
+    <a class="header-link" href="#wedding-details">Wedding details <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="couple">
+      <div class="hero-copy">
+        <p class="eyebrow ruled">The wedding of</p>
+        <h1 id="couple">Nikhil Dudhe <em>&amp;</em><br>Shreya Jadhav</h1>
+        <p class="hero-date">Wednesday, 3 February 2027 <span aria-hidden="true">·</span> Nashik</p>
+        <p class="hero-note">We’d love to have you with us for our wedding, reception and lunch.</p>
+        <a class="button" href="#rsvp">RSVP for the wedding <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="portrait">
+        <img src="./images/our-story.jpg" width="1600" height="900" alt="Illustrated portrait of Nikhil and Shreya seated together in ivory and green" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="event-area" id="wedding-details">
+      <div class="wrap event-grid">
+        <section class="details" aria-labelledby="details-title">
+          <p class="eyebrow ruled">Wednesday, 3 February 2027</p>
+          <h2 id="details-title">Wedding &amp;<br> <em>reception</em></h2>
+          <div class="event-info">
+            <h3>The Turf, Grape County, Nashik</h3>
+            <dl class="schedule">
+              <div><dt>Mangalashtak</dt><dd>12:19 PM</dd></div>
+              <div><dt>Reception and Lunch</dt><dd>1:00 PM</dd></div>
+            </dl>
+            <p class="dress"><strong>Dress code:</strong> Traditional Maharashtrian attire</p>
+          </div>
+          <a class="travel" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Turf%20At%20Grape%20County%20Resort%2C%20Anjaneri%2C%20Nashik&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" aria-labelledby="directions-label directions-target" aria-describedby="directions-note">
+            <span><strong id="directions-label">Get directions</strong><span class="sr-only" id="directions-target">to The Turf, Grape County, Nashik (opens Google Maps in a new tab)</span><span id="directions-note">From Mumbai, allow roughly 3 hours by car, depending on traffic.</span></span>
+            <span class="travel-arrow" aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <section class="card rsvp-card" id="rsvp" aria-labelledby="rsvp-title">
+          <p class="eyebrow ruled">Wedding day RSVP</p>
+          <h2 id="rsvp-title">Will you join us?</h2>
+          <p class="intro" id="rsvp-intro">Please send one reply for your party. This RSVP is for the wedding, reception and lunch only.</p>
+          <noscript><p class="error">Enable JavaScript to send your RSVP.</p></noscript>
+          <p id="edit-link-notice" class="error" role="status" hidden></p>
+          <div id="rsvp-lookup" hidden>
+            <p class="intro" id="lookup-status" role="status"></p>
+            <button type="button" class="text-link" id="retry-lookup" hidden>Try again</button>
+          </div>
+          <form id="rsvp-form" method="post" action="./api/rsvps">
+            <label class="field-label" for="full-name">Your full name</label>
+            <input id="full-name" name="fullName" placeholder="Enter your full name" maxlength="120" autocomplete="name" required>
+
+            <fieldset>
+              <legend class="field-label">Will you be able to attend?</legend>
+              <label class="choice"><input type="radio" name="attendance" value="attending" required> <span>Definitely Attending</span></label>
+              <label class="choice"><input type="radio" name="attendance" value="declined" required> <span>Sorry, I will have to miss this one</span></label>
+            </fieldset>
+
+            <div id="additional-guests" hidden>
+              <label class="field-label guest-heading" for="guest-count">How many people are coming with you (excluding you) <span>optional</span></label>
+              <input type="number" id="guest-count" name="guestCount" inputmode="numeric" min="0" max="30" step="1" placeholder="0" disabled>
+            </div>
+            <p id="form-error" class="error" role="alert" hidden></p>
+            <div class="rsvp-actions">
+              <button type="submit" class="button submit"><span class="button-label">Send RSVP</span><span aria-hidden="true">→</span></button>
+              <button type="button" class="text-link" id="cancel-edit" hidden>Cancel changes</button>
+            </div>
+          </form>
+          <div id="confirmation" class="confirmation" tabindex="-1" hidden>
+            <p class="eyebrow ruled" id="confirmation-status">RSVP received</p>
+            <h3 id="confirmation-title"></h3>
+            <p id="confirmation-note"></p>
+            <button type="button" class="button" id="edit-rsvp">Edit your RSVP <span aria-hidden="true">→</span></button>
+            <div class="private-link">
+              <button type="button" class="text-link" id="copy-edit-link" aria-describedby="private-link-note">Copy private edit link</button>
+              <p id="private-link-note">Use this link on another device or browser. Anyone with the link can edit your RSVP.</p>
+              <p id="copy-edit-status" role="status" hidden></p>
+              <label class="sr-only" for="private-edit-url">Private RSVP edit link</label>
+              <input id="private-edit-url" type="text" readonly spellcheck="false" hidden>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="invites wrap" aria-labelledby="invite-title">
+      <div>
+        <p class="eyebrow ruled">Nikhil &amp; Shreya</p>
+        <h2 id="invite-title">The invitation</h2>
+      </div>
+      <div class="invite-cards">
+        <a href="./images/invitation.jpg" target="_blank" rel="noopener"><img src="./images/invitation.jpg" width="855" height="1280" loading="lazy" alt="Open the wedding invitation"></a>
+        <a href="./images/wedding-details.jpg" target="_blank" rel="noopener"><img src="./images/wedding-details.jpg" width="1025" height="1534" loading="lazy" alt="Open the wedding invitation with Mangalashtak at 12:19 PM and Reception and Lunch at 1:00 PM"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span aria-hidden="true">✦</span> Nikhil &amp; Shreya <span class="footer-date">3 February 2027</span></footer>
+</body>
+</html>

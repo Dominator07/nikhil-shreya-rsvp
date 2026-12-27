@@ -1,0 +1,4 @@
+project_id = "wedding-day-rsvp"
+
+[functions.wedding-rsvp]
+verify_jwt = false

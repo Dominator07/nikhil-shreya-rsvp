@@ -1,0 +1,43 @@
+name: Publish wedding RSVP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: wedding-rsvp-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Configure the Supabase API URL
+        env:
+          RSVP_SUPABASE_PROJECT_URL: ${{ vars.RSVP_SUPABASE_PROJECT_URL || 'https://siaaawqftyqfcrgjzdww.supabase.co' }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          const project = new URL(process.env.RSVP_SUPABASE_PROJECT_URL);
+          if (project.protocol !== 'https:' || !/^[a-z0-9-]+\.supabase\.co$/.test(project.hostname)) {
+            throw new Error('Set RSVP_SUPABASE_PROJECT_URL to the Supabase project HTTPS URL.');
+          }
+          const endpoint = new URL('/functions/v1/wedding-rsvp/', project);
+          writeFileSync('public/hosting.js', 'export const supabaseFunction = ' + JSON.stringify(endpoint.href) + ';\n');
+          JS
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment
