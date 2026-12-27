@@ -110,8 +110,7 @@ legend { padding-inline: 0; }
 .host-main { padding-block: 52px 60px; }
 .host-heading { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end; margin-bottom: 28px; }
 .host-heading h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1; letter-spacing: -.05em; margin-top: 10px; }
-.login-card { max-width: 470px; padding: 30px; }
-.login-card h2, .response-heading h2 { margin-bottom: 10px; font-size: 40px; }
+.response-heading h2 { margin-bottom: 10px; font-size: 40px; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
 .stats div { padding: 17px 20px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); }
 .stats dt { color: var(--leaf); font-size: 13px; font-weight: 650; }
@@ -137,6 +136,7 @@ td:last-child { white-space: nowrap; }
 .reset-dialog::backdrop { background: #24291e80; }
 .reset-dialog h2 { font-size: 36px; margin-bottom: 11px; }
 .reset-dialog .intro { margin-bottom: 0; }
+#reset-form { margin-top: 16px; }
 .reset-dialog-actions { display: flex; gap: 10px; justify-content: end; flex-wrap: wrap; margin-top: 22px; }
 .cancel-button { background: transparent; border-color: var(--border); color: var(--leaf); }
 .cancel-button:hover { background: var(--wash); }

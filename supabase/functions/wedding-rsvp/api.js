@@ -150,7 +150,6 @@ export function createApi({ storage, password, secret, browserOrigin, requireOri
           if (!response) throw new RequestError(404, 'There’s no saved RSVP for this browser.');
           return json(200, { response });
         }
-        if (!signedIn(req)) throw new RequestError(401, 'Please sign in.');
         const responses = await storage.list();
         if (params.get('download') === 'xlsx') {
           headers.set('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

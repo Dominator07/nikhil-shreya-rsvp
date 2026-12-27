@@ -12,7 +12,6 @@
 <body class="host">
   <header class="masthead wrap">
     <a class="brand" href="./" aria-label="Nikhil and Shreya wedding RSVP"><span class="monogram" aria-hidden="true">N<span>S</span></span><span>Nikhil &amp; Shreya</span></a>
-    <button type="button" class="text-link" id="logout" hidden>Sign out</button>
   </header>
   <main class="wrap host-main">
     <div class="host-heading">
@@ -24,30 +23,19 @@
     <p id="dashboard-error" class="error" role="alert" hidden></p>
     <p id="reset-status" class="reset-status" role="status"></p>
 
-    <section class="card login-card" id="login" hidden>
-      <h2>Host sign-in</h2>
-      <p class="intro">Enter the host password to view wedding responses.</p>
-      <form id="login-form" method="post" action="./api/session">
-        <label class="field-label" for="password">Host password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="512" required>
-        <p class="error" id="login-error" role="alert" hidden></p>
-        <button class="button submit">Sign in <span aria-hidden="true">→</span></button>
-      </form>
-    </section>
-
-    <div id="dashboard" hidden>
+    <div id="dashboard">
       <dl class="stats">
-        <div><dt>Guests attending</dt><dd id="headcount">0</dd></div>
-        <div><dt>Attending parties</dt><dd id="attending-count">0</dd></div>
-        <div><dt>Declined parties</dt><dd id="declined-count">0</dd></div>
-        <div><dt>Total responses</dt><dd id="response-count">0</dd></div>
+        <div><dt>Guests attending</dt><dd id="headcount">—</dd></div>
+        <div><dt>Attending parties</dt><dd id="attending-count">—</dd></div>
+        <div><dt>Declined parties</dt><dd id="declined-count">—</dd></div>
+        <div><dt>Total responses</dt><dd id="response-count">—</dd></div>
       </dl>
       <section class="card responses" aria-labelledby="responses-title">
         <div class="response-heading">
           <h2 id="responses-title">Responses</h2>
           <div class="response-actions">
             <label class="sr-only" for="filter">Filter responses</label>
-            <select id="filter"><option value="all">All responses</option><option value="attending">Attending</option><option value="declined">Declined</option><option value="duplicates">Possible duplicates</option></select>
+            <select id="filter" disabled><option value="all">All responses</option><option value="attending">Attending</option><option value="declined">Declined</option><option value="duplicates">Possible duplicates</option></select>
             <button type="button" class="text-link" id="refresh">Refresh</button>
           </div>
         </div>
@@ -68,11 +56,15 @@
     <dialog id="reset-dialog" class="card reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-warning">
       <h2 id="reset-title">Delete all RSVPs?</h2>
       <p id="reset-warning" class="intro">This permanently deletes every recorded wedding RSVP, including responses outside the current filter.</p>
-      <p id="reset-error" class="error" role="alert" hidden></p>
-      <div class="reset-dialog-actions">
-        <button type="button" class="button cancel-button" id="cancel-reset" autofocus>Cancel</button>
-        <button type="button" class="button danger-button" id="confirm-reset">Delete all responses</button>
-      </div>
+      <form id="reset-form" method="post" action="./api/session">
+        <label class="field-label" for="password">Host password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="512" required>
+        <p id="reset-error" class="error" role="alert" hidden></p>
+        <div class="reset-dialog-actions">
+          <button type="button" class="button cancel-button" id="cancel-reset" autofocus>Cancel</button>
+          <button type="submit" class="button danger-button" id="confirm-reset">Delete all responses</button>
+        </div>
+      </form>
     </dialog>
   </main>
 </body>
